@@ -1,0 +1,20 @@
+table,issue,count,action
+T2_Hierarchy_Master,Missing REGION or BRANCH,10,Imputed REGION from RD_ENTRA_ID; filled missing BRANCH with 'Unknown'
+T2_Hierarchy_Master,Inconsistent REGION casing,5,Standardized REGION to Title Case
+T2_Hierarchy_Master,Duplicate rows / RM_ENTRA_ID,4,Removed exact & key duplicates
+T3_Policy_Master,Duplicate rows / POLICY_NUMBER,30,Removed exact & key duplicates
+T3_Policy_Master,Inconsistent STATUS1 casing/spacing,48,Normalized STATUS1 to uppercase standard
+T3_Policy_Master,Missing RENEWAL_DATE,80,Flagged and retained record
+T3_Policy_Master,Missing or non-positive PREMIUM_AT_RENEWAL,168,Flagged; non-positive values set to NaN for safe aggregation
+T1_Request_Log,Duplicate rows / POLICY_NUMBER,50,Kept latest request per policy
+T1_Request_Log,UPDATED_TIME earlier than REQUESTED_TIME,30,Flagged and retained record
+T1_Request_Log,Missing RM_NAME,60,"Backfilled from T2_Hierarchy_Master where available, else 'Unknown'"
+T1_Request_Log,Missing or UNKNOWN UPDATED_STATUS,29,Standardized to 'UNKNOWN'
+T4_Renewal_Tracker,Duplicate rows / POLICY_NUMBER,40,Kept latest modified record per policy
+T4_Renewal_Tracker,RM_ENTRA_ID missing from T2_Hierarchy_Master,289,Flagged orphan RM; retained hierarchy columns from T4
+T4_Renewal_Tracker,"Non-standard CURRENCY ('Rs', 'usd')",30,Standardized to 'INR' and 'USD'
+T4_Renewal_Tracker,Negative NEW_PREMIUM,25,Restored from positive PREMIUM column where available
+T4_Renewal_Tracker,"PR_RATIO out of [0, 5] or formula mismatch",40,Recalculated PR_RATIO = NEW_PREMIUM / PREMIUM_AT_RENEWAL; capped/flagged outliers
+T4_Renewal_Tracker,Invalid CLIENT_PHONE_NUMBER length (!= 12 digits),39,Flagged and retained record
+T4_Renewal_Tracker,Missing CLIENT_NAME or CLIENT_EMAIL_ADDRESS,180,Filled with 'Unknown'
+T4_Renewal_Tracker,Missing EDIT_APPROVAL,60,Filled with 'Pending'
